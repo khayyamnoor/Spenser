@@ -13,7 +13,10 @@
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "framer-motion": "^11.11.0",
-    "lenis": "^1.1.14"
+    "lenis": "^1.1.14",
+    "three": "0.169.0",
+    "@react-three/fiber": "8.17.10",
+    "@react-three/drei": "9.114.3"
   },
   "engines": {
     "node": ">=18.17.0"

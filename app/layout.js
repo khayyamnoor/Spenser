@@ -2,6 +2,7 @@ import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import ScrollBeam from "@/components/ScrollBeam";
 import Grain from "@/components/Grain";
+import SceneBackground from "@/components/three/SceneBackground";
 
 export const metadata = {
   title: "Lessismoore — Expert Email & SMS Marketing",
@@ -29,6 +30,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
+        <SceneBackground />
         <Grain />
         <ScrollBeam />
         <SmoothScroll>{children}</SmoothScroll>

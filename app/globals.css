@@ -4,21 +4,24 @@
    ============================================================ */
 
 :root {
-  --bg: #050607;
-  --bg-2: #090c0d;
-  --panel: rgba(255, 255, 255, 0.025);
-  --panel-2: rgba(255, 255, 255, 0.04);
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
+  /* Neon Void palette */
+  --bg: #05060a;
+  --bg-2: #0a0e1a;
+  --panel: rgba(120, 160, 255, 0.03);
+  --panel-2: rgba(120, 160, 255, 0.05);
+  --border: rgba(180, 210, 255, 0.09);
+  --border-strong: rgba(180, 210, 255, 0.18);
 
-  --text: #f2f5f4;
-  --muted: rgba(242, 245, 244, 0.55);
-  --faint: rgba(242, 245, 244, 0.32);
+  --text: #eaf0ff;
+  --muted: #6b7a99;
+  --faint: rgba(107, 122, 153, 0.7);
 
-  --accent: #34d399;
-  --accent-bright: #5eead4;
-  --accent-dim: #10b981;
-  --accent-glow: rgba(52, 211, 153, 0.35);
+  --accent: #22e3ff;
+  --accent-bright: #7ff2ff;
+  --accent-dim: #00f0ff;
+  --accent-glow: rgba(34, 227, 255, 0.35);
+  --violet: #8b5cf6;
+  --violet-bright: #e04dff;
 
   --maxw: 1180px;
   --radius: 18px;
@@ -106,6 +109,30 @@ body::after {
   to {
     transform: translate3d(-64px, -64px, 0);
   }
+}
+
+/* ---------- 3D scene layer (fixed, behind all DOM content) ---------- */
+.scene-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.scene-bg canvas {
+  display: block;
+}
+.scene-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(700px 500px at 50% 40%, rgba(34, 227, 255, 0.08), transparent 60%),
+    var(--bg);
+}
+/* all page content floats above the scene */
+main {
+  position: relative;
+  z-index: 1;
 }
 
 a {
@@ -258,12 +285,13 @@ button {
   opacity: 1;
 }
 .btn-primary {
-  background: linear-gradient(180deg, #ffffff, #d8ded9);
-  color: #04110c;
+  background: linear-gradient(120deg, var(--accent) 0%, var(--violet-bright) 100%);
+  color: #04070f;
   border-color: transparent;
+  font-weight: 700;
 }
 .btn-primary:hover {
-  box-shadow: 0 10px 40px -12px var(--accent-glow);
+  box-shadow: 0 12px 44px -12px var(--accent-glow), 0 0 0 1px rgba(255, 255, 255, 0.1) inset;
 }
 
 /* ============================================================
