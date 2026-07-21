@@ -199,9 +199,15 @@ button {
   border-bottom: 1px solid transparent;
 }
 .nav.scrolled {
-  background: rgba(5, 6, 7, 0.6);
+  background: rgba(5, 6, 10, 0.62);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
+}
+.nav.scrolled .nav-inner {
+  height: 60px;
+}
+.nav.scrolled .logo {
+  transform: scale(0.85);
 }
 .nav-inner {
   height: 76px;
@@ -209,6 +215,7 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
+  transition: height 0.3s ease;
 }
 .nav-left {
   display: flex;
@@ -226,6 +233,7 @@ button {
   font-size: 20px;
   position: relative;
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), transparent);
+  transition: transform 0.3s ease;
 }
 .logo .star {
   position: absolute;
