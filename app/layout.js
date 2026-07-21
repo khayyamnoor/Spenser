@@ -1,5 +1,5 @@
 import "./globals.css";
-import SmoothScroll from "@/components/SmoothScroll";
+import SmoothProvider from "@/components/providers/SmoothProvider";
 import ScrollBeam from "@/components/ScrollBeam";
 import Grain from "@/components/Grain";
 import SceneBackground from "@/components/three/SceneBackground";
@@ -33,7 +33,7 @@ export default function RootLayout({ children }) {
         <SceneBackground />
         <Grain />
         <ScrollBeam />
-        <SmoothScroll>{children}</SmoothScroll>
+        <SmoothProvider>{children}</SmoothProvider>
       </body>
     </html>
   );

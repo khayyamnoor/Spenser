@@ -353,8 +353,21 @@ button {
   position: relative;
   z-index: 2;
 }
-.hero h1 .accent {
-  background: linear-gradient(120deg, var(--accent-bright), var(--accent));
+/* per-word mask spans for the split-text line reveal */
+.hero h1 .w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  margin-right: 0.26em;
+  /* room so descenders (g, y, p) aren't clipped by the mask */
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.hero h1 .w > span {
+  display: inline-block;
+}
+.hero h1 .w.accent > span {
+  background: linear-gradient(120deg, var(--accent-bright), var(--violet-bright));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
