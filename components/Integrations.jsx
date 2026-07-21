@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useTime, useTransform } from "framer-motion";
+import PopText from "./PopText";
 
 const HUB = { x: 500, y: 260 };
 const LEFT = [
@@ -55,7 +56,7 @@ export default function Integrations() {
       <div className="container">
         <div className="section-head">
           <span className="eyebrow">Integrations</span>
-          <h2>Connect with your favorite platforms</h2>
+          <PopText as="h2" text="Connect with your favorite platforms" />
           <p>Seamlessly integrate with social media, AI services, and business tools.</p>
         </div>
 
