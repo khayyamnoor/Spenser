@@ -4,30 +4,16 @@ import { useEffect, useRef } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import {
-  fadeUp,
-  splitTextReveal,
-  prefersReducedMotion,
-} from "@/lib/animations";
+import { fadeUp, prefersReducedMotion } from "@/lib/animations";
+import PopText from "./PopText";
 import MagneticButton from "./MagneticButton";
 import { CalendarIcon, PlayIcon, SparkIcon, ArrowIcon } from "./icons";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const HEAD_1 = "Boost Your eCommerce Sales With";
-const HEAD_2 = "Expert Email & SMS Marketing.";
-
-// wrap each word in a mask span for the per-line reveal
-function Words({ text, accent }) {
-  return text.split(" ").map((w, i) => (
-    <span className={`w${accent ? " accent" : ""}`} key={(accent ? "b" : "a") + i}>
-      <span>{w}</span>
-    </span>
-  ));
-}
+const HEADLINE = "Boost Your eCommerce Sales With Expert Email & SMS Marketing.";
 
 export default function Hero() {
-  const headingRef = useRef(null);
   const pillRef = useRef(null);
   const subRef = useRef(null);
   const ctaRef = useRef(null);
@@ -46,10 +32,24 @@ export default function Hero() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
+      // headline entrance: per-char rise (PopText hover takes over after)
+      const chars = gsap.utils.toArray(".hero h1 .pop-char");
+      if (prefersReducedMotion()) {
+        gsap.set(chars, { autoAlpha: 1, y: 0 });
+      } else {
+        gsap.from(chars, {
+          autoAlpha: 0,
+          y: 28,
+          duration: 0.7,
+          ease: "power3.out",
+          stagger: 0.018,
+          delay: 0.1,
+        });
+      }
+
       fadeUp(pillRef.current, { start: "top 95%", y: 16 });
-      splitTextReveal(headingRef.current, { stagger: 0.06, start: "top 90%" });
-      fadeUp(subRef.current, { start: "top 95%", delay: 0.15 });
-      fadeUp(ctaRef.current, { start: "top 95%", delay: 0.3 });
+      fadeUp(subRef.current, { start: "top 95%", delay: 0.5 });
+      fadeUp(ctaRef.current, { start: "top 95%", delay: 0.7 });
 
       // scroll-scrubbed video expansion (transform only)
       if (prefersReducedMotion()) {
@@ -87,10 +87,7 @@ export default function Hero() {
           <span className="tag">Subscribe To My Newsletter</span>
         </div>
 
-        <h1 ref={headingRef}>
-          <Words text={HEAD_1} />
-          <Words text={HEAD_2} accent />
-        </h1>
+        <PopText as="h1" text={HEADLINE} />
 
         <p className="hero-sub" ref={subRef}>
           Unlock the full potential of your online store with personalized,

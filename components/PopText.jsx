@@ -68,7 +68,7 @@ export default function PopText({ text, as: Tag = "span", className = "" }) {
         const glow = Math.max(0, Math.min(1, st.z / 46));
         c.style.textShadow =
           glow > 0.05
-            ? `0 0 ${(glow * 18).toFixed(1)}px rgba(34,227,255,${(glow * 0.65).toFixed(2)})`
+            ? `0 0 ${(glow * 18).toFixed(1)}px rgba(52,211,153,${(glow * 0.65).toFixed(2)})`
             : "";
       });
 
